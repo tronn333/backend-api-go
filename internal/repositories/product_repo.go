@@ -7,6 +7,7 @@ import (
 	"database/sql"
 )
 
+// ProductRepo defines the persistence operations for products.
 type ProductRepo interface {
 	GetAll(ctx context.Context, page, pageSize int, category string) ([]models.Product, int, error)
 	GetByID(ctx context.Context, id int) (*models.Product, error)

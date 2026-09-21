@@ -1,3 +1,5 @@
+// Package handlers contains the HTTP layer: Gin handlers that parse requests,
+// call services, and map domain errors to HTTP responses.
 package handlers
 
 import (
@@ -10,6 +12,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// AuthHandler exposes authentication endpoints (register and login).
 type AuthHandler struct {
 	authService services.AuthService
 }

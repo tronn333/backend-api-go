@@ -8,6 +8,7 @@ import (
 	"fmt"
 )
 
+// ProductService defines the product business operations.
 type ProductService interface {
 	ListProducts(ctx context.Context, page, pageSize int, category string) (*models.ProductListResponse, error)
 	GetProduct(ctx context.Context, id int) (*models.Product, error)

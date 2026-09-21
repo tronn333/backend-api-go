@@ -1,3 +1,5 @@
+// Package repositories contains the data-access layer: PostgreSQL-backed
+// implementations of the repository interfaces.
 package repositories
 
 import (
@@ -6,8 +8,8 @@ import (
 	"database/sql"
 )
 
-// AuthRepo is now an alias that delegates to UserRepo for auth-specific queries.
-// Registration and login both operate on the users table.
+// AuthRepo defines the persistence operations needed for authentication. Both
+// registration and login operate on the users table.
 type AuthRepo interface {
 	Create(ctx context.Context, user *models.User) error
 	GetByEmail(ctx context.Context, email string) (*models.User, error)

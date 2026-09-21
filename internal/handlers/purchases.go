@@ -12,6 +12,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// PurchaseHandler exposes purchase creation, history, and cancellation endpoints.
 type PurchaseHandler struct {
 	purchaseService services.PurchaseService
 }

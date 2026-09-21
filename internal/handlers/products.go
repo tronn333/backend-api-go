@@ -12,6 +12,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// ProductHandler exposes product listing, creation, update, and deletion endpoints.
 type ProductHandler struct {
 	productService services.ProductService
 }

@@ -7,6 +7,7 @@ import (
 	"database/sql"
 )
 
+// UserRepo defines the persistence operations for users.
 type UserRepo interface {
 	GetByID(ctx context.Context, id int) (*models.User, error)
 	GetByEmail(ctx context.Context, email string) (*models.User, error)

@@ -2,6 +2,7 @@ package models
 
 import "time"
 
+// Product represents a marketplace product listing.
 type Product struct {
 	ID          int       `json:"id"`
 	Name        string    `json:"name" binding:"required,min=1,max=255"`
@@ -14,6 +15,7 @@ type Product struct {
 	UpdatedAt   time.Time `json:"updated_at"`
 }
 
+// CreateProductRequest is the request body for creating a product.
 type CreateProductRequest struct {
 	Name        string  `json:"name" binding:"required,min=1,max=255"`
 	Description string  `json:"description"`
@@ -22,6 +24,7 @@ type CreateProductRequest struct {
 	Category    string  `json:"category"`
 }
 
+// UpdateProductRequest is the request body for partially updating a product.
 type UpdateProductRequest struct {
 	Name        string  `json:"name" binding:"omitempty,min=1,max=255"`
 	Description string  `json:"description"`
@@ -30,6 +33,7 @@ type UpdateProductRequest struct {
 	Category    string  `json:"category"`
 }
 
+// ProductListResponse is the paginated response for listing products.
 type ProductListResponse struct {
 	Products []Product `json:"products"`
 	Total    int       `json:"total"`

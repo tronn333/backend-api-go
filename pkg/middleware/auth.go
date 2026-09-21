@@ -1,3 +1,5 @@
+// Package middleware provides HTTP middleware for JWT authentication and helpers
+// for extracting the authenticated user from the request context.
 package middleware
 
 import (
@@ -11,9 +13,12 @@ import (
 )
 
 const (
+	// UserIDKey is the gin context key holding the authenticated user's ID.
 	UserIDKey = "user_id"
-	EmailKey  = "email"
-	RoleKey   = "role"
+	// EmailKey is the gin context key holding the authenticated user's email.
+	EmailKey = "email"
+	// RoleKey is the gin context key holding the authenticated user's role.
+	RoleKey = "role"
 )
 
 // AuthRequired validates the Bearer JWT token in the Authorization header.

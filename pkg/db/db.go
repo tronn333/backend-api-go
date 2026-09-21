@@ -1,3 +1,5 @@
+// Package db manages the PostgreSQL connection pool, connectivity checks, and
+// schema migrations.
 package db
 
 import (

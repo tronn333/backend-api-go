@@ -1,3 +1,4 @@
+// Command api is the entrypoint that starts the marketplace REST API server.
 package main
 
 import (

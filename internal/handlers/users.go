@@ -11,6 +11,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// UserHandler exposes user profile endpoints (get, update, delete).
 type UserHandler struct {
 	userService services.UserService
 }

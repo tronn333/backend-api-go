@@ -8,6 +8,7 @@ import (
 	"fmt"
 )
 
+// PurchaseService defines the purchase business operations.
 type PurchaseService interface {
 	CreatePurchase(ctx context.Context, userID int, req *models.CreatePurchaseRequest) (*models.Purchase, error)
 	GetPurchaseHistory(ctx context.Context, userID, page, pageSize int) (*models.PurchaseHistoryResponse, error)

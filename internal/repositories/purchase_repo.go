@@ -7,6 +7,7 @@ import (
 	"database/sql"
 )
 
+// PurchaseRepo defines the persistence operations for purchases.
 type PurchaseRepo interface {
 	Create(ctx context.Context, purchase *models.Purchase) error
 	GetByUserID(ctx context.Context, userID, page, pageSize int) ([]models.Purchase, int, error)

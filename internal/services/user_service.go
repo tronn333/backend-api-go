@@ -8,6 +8,7 @@ import (
 	"fmt"
 )
 
+// UserService defines the user profile business operations.
 type UserService interface {
 	GetProfile(ctx context.Context, userID int) (*models.User, error)
 	UpdateProfile(ctx context.Context, userID int, req *models.UpdateProfileRequest) (*models.User, error)

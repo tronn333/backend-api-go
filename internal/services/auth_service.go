@@ -1,3 +1,5 @@
+// Package services contains the business-logic layer, orchestrating repositories
+// and enforcing authorization and business rules.
 package services
 
 import (
@@ -13,6 +15,7 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
+// AuthService defines the authentication business operations: registration and login.
 type AuthService interface {
 	Register(ctx context.Context, req *models.RegisterRequest) (*models.AuthResponse, error)
 	Login(ctx context.Context, req *models.LoginRequest) (*models.AuthResponse, error)
