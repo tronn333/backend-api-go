@@ -29,7 +29,8 @@ func main() {
 		log.Println("No .env file found, using environment variables")
 	}
 
-	// Connect to PostgreSQL
+	// Connect to PostgreSQL with retries; this is necessary when the DB is still
+	// starting during the first docker compose boot sequence.
 	database := db.Connect()
 
 	// Run migrations
@@ -63,6 +64,29 @@ func main() {
 	if err := r.SetTrustedProxies([]string{"127.0.0.1", "::1"}); err != nil {
 		log.Fatalf("failed to set trusted proxies: %v", err)
 	}
+
+	// CORS: allow the React/Vite dev server running on localhost:3000 to call the API.
+	r.Use(func(c *gin.Context) {
+		origin := c.GetHeader("Origin")
+		allowedOrigins := map[string]struct{}{
+			"http://localhost:3000": {},
+			"http://127.0.0.1:3000": {},
+		}
+
+		if _, ok := allowedOrigins[origin]; ok {
+			c.Header("Access-Control-Allow-Origin", origin)
+			c.Header("Access-Control-Allow-Credentials", "true")
+			c.Header("Access-Control-Allow-Headers", "Origin, Content-Type, Accept, Authorization")
+			c.Header("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS")
+		}
+
+		if c.Request.Method == http.MethodOptions {
+			c.AbortWithStatus(http.StatusNoContent)
+			return
+		}
+
+		c.Next()
+	})
 
 	// Health check
 	r.GET("/health", func(c *gin.Context) {

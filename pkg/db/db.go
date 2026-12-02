@@ -7,11 +7,28 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"time"
 
 	_ "github.com/lib/pq"
 )
 
 var database *sql.DB
+
+// pingWithRetry retries a database connectivity check with a short backoff.
+func pingWithRetry(attempts int, delay time.Duration, ping func() error) error {
+	var err error
+	for i := 0; i < attempts; i++ {
+		err = ping()
+		if err == nil {
+			return nil
+		}
+		log.Printf("database ping failed (attempt %d/%d): %v", i+1, attempts, err)
+		if i < attempts-1 {
+			time.Sleep(delay)
+		}
+	}
+	return err
+}
 
 // Connect initialises the PostgreSQL connection using environment variables.
 func Connect() *sql.DB {
@@ -21,6 +38,9 @@ func Connect() *sql.DB {
 	dbUser := os.Getenv("DB_USER")
 	dbPassword := os.Getenv("DB_PASSWORD")
 
+	if dbHost == "" {
+		dbHost = "localhost"
+	}
 	if dbPort == "" {
 		dbPort = "5432"
 	}
@@ -36,9 +56,12 @@ func Connect() *sql.DB {
 		log.Fatalf("failed to open database connection: %v", err)
 	}
 
-	// Verify connectivity
-	if err = database.Ping(); err != nil {
-		log.Fatalf("failed to ping database: %v", err)
+	const maxAttempts = 20
+	const retryDelay = 2 * time.Second
+	if err = pingWithRetry(maxAttempts, retryDelay, func() error {
+		return database.Ping()
+	}); err != nil {
+		log.Fatalf("failed to ping database after %d attempts: %v", maxAttempts, err)
 	}
 
 	database.SetMaxOpenConns(25)

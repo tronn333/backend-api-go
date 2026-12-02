@@ -147,7 +147,3 @@ gofmt -l .      # formatting, clean
   in-flight requests on SIGTERM/SIGINT, and reproducible Docker Compose + multi-stage builds.
 - **Disciplined testing** — 73 unit tests across handlers, services, and middleware;
   `go vet` and `gofmt` clean.
-
-> Developed with AI assistance (Cline + Claude/DeepSeek) — used to accelerate
-> boilerplate while every architectural, correctness, and security decision was made
-> and reviewed manually.
